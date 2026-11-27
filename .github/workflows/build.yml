@@ -16,6 +16,10 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: 8.10.2
+      - name: Fix JVM target
+        working-directory: src/vanta_android
+        run: |
+          sed -i 's/buildFeatures { compose = true }/buildFeatures { compose = true }\n    compileOptions { sourceCompatibility = JavaVersion.VERSION_17; targetCompatibility = JavaVersion.VERSION_17 }\n    kotlinOptions { jvmTarget = "17" }/' app/build.gradle.kts
       - name: Build
         working-directory: src/vanta_android
         run: gradle assembleDebug --no-daemon
